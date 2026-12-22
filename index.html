@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind / Mirror — Thinking Style Quiz</title>
+<style>
+:root{--ink:#17152b;--muted:#77758a;--paper:#f7f6fb;--purple:#6754e8;--yellow:#ffd65a;--line:#e8e5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,Arial,sans-serif}.wrap{max-width:800px;margin:auto;padding:22px 18px 55px}.top{display:flex;justify-content:space-between;margin-bottom:24px;font-size:13px}.brand{font-weight:900;letter-spacing:.1em}.pill,.tag{font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:30px;background:white}.hero,.panel{border-radius:24px;padding:28px;margin-top:16px}.hero{background:linear-gradient(135deg,#211c48,#5140b6,#8b74ee);color:white}.kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#d7d1ff;font-weight:800}h1{font-size:clamp(36px,8vw,60px);line-height:.98;margin:14px 0;letter-spacing:-.04em}.hero p{color:#e6e2ff;line-height:1.6;max-width:550px}.panel{background:white;border:1px solid var(--line)}.btn{border:0;border-radius:13px;padding:14px 19px;background:var(--yellow);color:#211c48;font-weight:850;cursor:pointer}.secondary{background:white;border:1px solid var(--line)}.hidden{display:none!important}.progress{height:7px;background:#eeeaf7;border-radius:20px;margin:12px 0 25px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--purple),#f18ab7);width:0}.muted{color:var(--muted);line-height:1.6}.question{font-size:clamp(22px,4vw,30px);line-height:1.2}.answers{display:grid;gap:10px}.answer{padding:15px;text-align:left;border:1.5px solid var(--line);border-radius:13px;background:white;font-size:15px;cursor:pointer}.answer.selected{border-color:var(--purple);background:#f0edff}.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}.nav button{flex:1}.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.score{background:#f8f7fc;border-radius:13px;padding:12px}.track{height:7px;background:#e7e3f1;border-radius:9px;margin-top:8px;overflow:hidden}.track i{display:block;height:100%;background:var(--purple)}.pay{background:#211c48;color:white;border-radius:18px;padding:22px;margin-top:20px}.price{font-size:42px;font-weight:900}.notice{font-size:12px;color:#aaa2d4;line-height:1.5}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}@media(max-width:550px){.hero,.panel{padding:21px}.scores{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="wrap"><div class="top"><span class="brand">MIND / MIRROR</span><span class="pill">3-minute self-discovery quiz</span></div>
+<section id="intro" class="hero"><div class="kicker">Curiosity starts here</div><h1>What kind of<br>intelligence do<br>you have?</h1><p>Answer 10 everyday questions and explore your thinking style. Get a free preview, then choose whether to unlock your full personal report.</p><p>✦ 10 questions　✦ About 3 minutes　✦ No account required</p><button class="btn" onclick="start()">START THE QUIZ →</button></section>
+<section id="quiz" class="panel hidden"><div style="display:flex;justify-content:space-between;color:#77758a;font-size:13px"><span id="step"></span><span id="pct"></span></div><div class="progress"><div id="bar" class="bar"></div></div><span class="tag">Choose what feels most like you</span><h2 id="q" class="question"></h2><div id="answers" class="answers"></div><div class="nav"><button class="btn secondary" onclick="move(-1)" id="back">← BACK</button><button class="btn" onclick="move(1)" id="next" disabled>NEXT →</button></div></section>
+<section id="result" class="panel hidden"><span class="tag">Your free preview</span><h2 id="title" style="font-size:34px;letter-spacing:-.04em"></h2><p id="desc" class="muted"></p><div class="pay" style="margin-top:18px;background:#f5f2ff;color:#211c48;border:1px solid #e2dcff"><div class="kicker" style="color:#6754e8">Your first insight</div><h3 id="teaser" style="font-size:21px;margin:10px 0"></h3><p id="teaserText" style="color:#514b70;line-height:1.6;margin-bottom:0"></p></div><div class="pay"><div class="kicker">Unlock your complete personal report</div><div class="price">$1.00</div><p style="color:#e3defe">See the patterns behind your answers — and what you can do with them.</p><ul><li>Your complete four-dimension profile</li><li>Your strongest and secondary thinking styles</li><li>Personal strengths and potential blind spots</li><li>Three practical recommendations based on your answers</li><li>A complete result you can save and share</li></ul><button class="btn" style="width:100%" onclick="checkout()">UNLOCK MY FULL REPORT — $1</button><p class="notice">One-time payment. No subscription. Secure PayPal checkout. Your report unlocks after payment is confirmed.</p></div><div id="full" class="hidden"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn secondary" onclick="share()">SHARE MY RESULT</button><button class="btn secondary" onclick="location.reload()">TAKE IT AGAIN</button></div><p class="muted" style="font-size:12px">For entertainment and self-reflection only. This is not a scientific intelligence test, psychological assessment, or diagnosis. Results reflect only your selected answers.</p></section><div class="foot">MIND / MIRROR · Discover a new perspective on yourself.</div></main>
+<script>
+const D=["Analytical","Creative","Practical","Social"];
+const Q=[
+["When you face a complicated problem, what do you do first?",["Break it into smaller parts and look for patterns.","Imagine unusual ways to approach it.","Try a simple solution and learn as I go.","Talk it through with someone I trust."]],
+["Which activity sounds most satisfying?",["Solving a logic puzzle.","Making something original.","Building or fixing something useful.","Helping a group work well together."]],
+["When learning something new, you prefer to…",["Understand the system behind it.","Experiment and connect ideas freely.","Follow an example and practise.","Discuss it and hear different perspectives."]],
+["A plan suddenly goes wrong. Your instinct is to…",["Identify what caused the problem.","Find an alternative nobody has considered.","Focus on the next workable step.","Check how everyone is doing and coordinate."]],
+["Which compliment means the most to you?",["You see details others miss.","You think in original ways.","You always find a way to get it done.","You understand people."]],
+["In a team, you naturally tend to…",["Organize information and evaluate options.","Generate possibilities and fresh ideas.","Turn decisions into concrete action.","Connect people and encourage cooperation."]],
+["When making an important decision, you rely most on…",["Evidence, comparisons and logic.","Imagination and what could be possible.","Experience and practical consequences.","People’s needs and relationships."]],
+["Which challenge would you choose?",["Crack a difficult mystery.","Create something from a blank page.","Complete a hands-on project.","Bring different people toward a shared goal."]],
+["When you explain an idea, you usually…",["Use facts, structure and clear reasoning.","Use stories, images or metaphors.","Show how it works in real life.","Adapt to what the listener needs."]],
+["What would you most like to improve?",["Analysing complex information.","Originality and creative confidence.","Turning plans into results.","Understanding and working with people."]]
+];
+const P={
+Analytical:["🔎 The Analytical Explorer","Your answers lean toward structure, evidence and patterns. You may enjoy understanding how things work and making sense of complex information.","You may be comfortable comparing options, spotting inconsistencies and breaking big questions into smaller ones.","Leave room for experimentation when there is no perfect answer. A quick prototype can teach you more than more analysis.","Choose one decision this week. Write down the evidence, assumptions and one small action you can test."],
+Creative:["🎨 The Creative Explorer","Your answers lean toward imagination, originality and possibility. You may enjoy connecting ideas and finding fresh approaches.","You may be energised by open-ended questions, experimentation and seeing possibilities others overlook.","Give your ideas a simple structure and a next step. Creativity becomes more useful when an idea can be tested.","Take one idea you have postponed and make a rough first version in 30 minutes."],
+Practical:["🛠️ The Practical Builder","Your answers lean toward action, experimentation and useful outcomes. You may prefer learning by doing and making progress you can see.","You may be good at turning broad goals into concrete steps and adapting when circumstances change.","Consider the larger pattern, not only the immediate task. A little planning can prevent repeated work.","Choose one goal and define the smallest visible step you can complete in 24 hours."],
+Social:["🤝 The People Connector","Your answers lean toward communication, cooperation and understanding perspectives.","You may be comfortable listening, explaining ideas and helping people coordinate.","Make space for your own priorities too. Understanding everyone else does not mean carrying every responsibility.","Ask one person for a perspective you have not considered, then decide what fits your own goal."]
+};
+let n=0,A=Array(10).fill(null),winner="";
+function show(id){["intro","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function start(){show("quiz");render()}
+function render(){step.textContent=`QUESTION ${n+1} OF 10`;pct.textContent=`${(n+1)*10}%`;bar.style.width=`${(n+1)*10}%`;q.textContent=Q[n][0];answers.innerHTML="";Q[n][1].forEach((v,i)=>{let b=document.createElement("button");b.className="answer"+(A[n]===i?" selected":"");b.textContent=v;b.onclick=()=>{A[n]=i;render()};answers.appendChild(b)});back.disabled=n===0;next.disabled=A[n]===null;next.textContent=n===9?"SEE MY RESULT →":"NEXT →"}
+function move(d){if(d===1&&A[n]===null)return;n+=d;if(n<0)n=0;if(n>9){finish();return}render()}
+function finish(){let S={Analytical:0,Creative:0,Practical:0,Social:0};A.forEach(v=>S[D[v]]++);winner=D.slice().sort((a,b)=>S[b]-S[a])[0];title.textContent=P[winner][0];desc.textContent=P[winner][1];document.getElementById("teaser").textContent=`Your strongest pattern is ${winner.toLowerCase()} thinking.`;document.getElementById("teaserText").textContent="That is only one part of your profile. Your complete report reveals how your other thinking styles combine, where you may have blind spots, and which practical steps fit your answers.";scores.innerHTML="";full.innerHTML=`<h3>Your strengths</h3><p>${P[winner][2]}</p><h3>A growth opportunity</h3><p>${P[winner][3]}</p><h3>Your practical next step</h3><p>${P[winner][4]}</p>`;show("result")}
+async function checkout(){
+  const button = document.querySelector('#result .pay .btn');
+  const original = button.textContent;
+  button.disabled = true;
+  button.textContent = "CONNECTING TO PAYPAL…";
+  try {
+    const response = await fetch("/api/create-order", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({answers:A})
+    });
+    const data = await response.json();
+    if (!response.ok || !data.approveUrl || !data.orderId) throw new Error(data.error || "Could not start checkout.");
+    sessionStorage.setItem("mindMirrorOrderId", data.orderId);
+    sessionStorage.setItem("mindMirrorAnswers", JSON.stringify(A));
+    window.location.href = data.approveUrl;
+  } catch (e) {
+    alert("Payment is not configured yet. " + e.message);
+    button.disabled = false;
+    button.textContent = original;
+  }
+}
+async function verifyReturnedPayment(){
+  const params = new URLSearchParams(location.search);
+  const token = params.get("token");
+  if (!token) return;
+  const orderId = sessionStorage.getItem("mindMirrorOrderId") || token;
+  const box = document.getElementById("full");
+  box.classList.remove("hidden");
+  box.innerHTML = "<p>Confirming your PayPal payment…</p>";
+  try {
+    const r = await fetch("/api/capture-order", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({orderId})
+    });
+    const data = await r.json();
+    if (!r.ok || data.status !== "COMPLETED") throw new Error(data.error || "Payment not confirmed.");
+    const saved = JSON.parse(sessionStorage.getItem("mindMirrorAnswers") || "null");
+    if (saved && Array.isArray(saved)) { A=saved; finish(); }
+    document.getElementById("full").classList.remove("hidden");
+    document.getElementById("full").innerHTML = "<h3>Your complete report</h3><p>Payment confirmed. Your report is unlocked.</p><h3>Your strengths</h3><p>"+P[winner][2]+"</p><h3>A growth opportunity</h3><p>"+P[winner][3]+"</p><h3>Your practical next step</h3><p>"+P[winner][4]+"</p>";
+    document.querySelector("#result .pay .notice").textContent = "Payment confirmed by PayPal. Your full report is unlocked.";
+    history.replaceState({}, "", location.pathname);
+    sessionStorage.removeItem("mindMirrorOrderId");
+  } catch(e) {
+    box.innerHTML = "<p>We could not confirm this payment yet. Do not pay again. Contact support with your PayPal transaction details.</p>";
+  }
+}
+function share(){let t="My Mind / Mirror result: "+P[winner][0]+". Try the 10-question thinking-style quiz.";if(navigator.share)navigator.share({title:"My result",text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert("Share text copied."));else alert(t)}
+const paramsOnLoad = new URLSearchParams(location.search);
+if (paramsOnLoad.has("token")) { show("result"); verifyReturnedPayment(); }
+</script></body></html>
