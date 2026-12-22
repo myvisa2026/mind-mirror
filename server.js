@@ -61,8 +61,8 @@ app.post("/api/create-order", async (req, res) => {
             experience_context: {
               brand_name: "MIND / MIRROR",
               user_action: "PAY_NOW",
-              return_url: `${(BASE_URL || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "")}/?payment=success`,
-              cancel_url: `${(BASE_URL || `${req.protocol}://${req.get("host")}`).replace(/\/$/, "")}/?payment=cancelled`
+              return_url: `${(BASE_URL || `https://${req.get("host")}`).replace(/\/$/, "")}/?payment=success`,
+              cancel_url: `${(BASE_URL || `https://${req.get("host")}`).replace(/\/$/, "")}/?payment=cancelled`
             }
           }
         }

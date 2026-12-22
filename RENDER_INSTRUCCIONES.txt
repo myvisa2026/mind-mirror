@@ -1,0 +1,14 @@
+MIND / MIRROR — ESTRUCTURA CORRECTA PARA GITHUB + RENDER
+
+IMPORTANTE: los archivos de esta carpeta deben quedar en la RAÍZ del repositorio mind-mirror. No suba el ZIP. No deje los archivos dentro de una carpeta adicional.
+
+La raíz del repositorio debe mostrar: package.json, server.js, .env.example, public/
+Dentro de public/: index.html y config.js
+
+Render: Build Command = npm install | Start Command = npm start | Root Directory = vacío.
+
+Después del commit, Render debe hacer deploy automático. Pruebe: https://SU-DOMINIO/ y /health.
+
+PayPal aún requiere configurar PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_ENV=live y BASE_URL en Environment de Render. No suba el secreto a GitHub.
+
+Nota: las sesiones se guardan en memoria; esta versión es de prueba, no producción comercial robusta.
