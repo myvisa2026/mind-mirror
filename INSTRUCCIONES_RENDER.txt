@@ -1,0 +1,10 @@
+MIND / MIRROR — ARCHIVOS CORREGIDOS PARA RENDER
+
+1) Reemplace en GitHub los archivos anteriores por TODO el contenido de esta carpeta.
+2) En Render, abra mind-mirror y pulse Manual Deploy → Deploy latest commit.
+3) Build Command: npm install | Start Command: npm start
+4) Prueba: https://SU-DOMINIO/health debe responder {"ok":true,"service":"mind-mirror"}.
+
+El cobro requiere configurar en Render: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_ENV=live y BASE_URL (URL HTTPS). PAYPAL_WEBHOOK_ID solo si registra el webhook. Nunca publique PAYPAL_CLIENT_SECRET en GitHub.
+
+LIMITACIÓN: respuestas y órdenes se guardan en memoria; sirve para prueba inicial en una instancia, no para operación comercial robusta a escala.
